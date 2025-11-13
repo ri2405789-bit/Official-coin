@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>লাল কয়েন বিক্রির আবেদন ফরম</title>
+
+  <!-- বাংলা ফন্ট (ইন্টারনেট থাকলে লোড হবে) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green:#2e8b57;
+      --pink:#ffd1e0;
+      --muted:#666;
+      --line:#cfcfcf;
+      --accent:#e74c3c;
+    }
+    html,body{height:100%;margin:0;font-family:'Noto Sans Bengali', sans-serif;background:#fff;}
+    .container{
+      max-width:900px;
+      margin:20px auto;
+      border:1px solid #e0e0e0;
+      box-shadow:0 6px 18px rgba(0,0,0,0.05);
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    /* header similar look */
+    .form-header{
+      background:linear-gradient(180deg,var(--pink),#fff);
+      padding:18px 20px;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      position:relative;
+    }
+    .coin{
+      width:70px;height:70px;border-radius:50%;
+      background:linear-gradient(180deg,#f8d67a,#e0b23a);
+      box-shadow:inset 0 -8px 12px rgba(255,255,255,0.4);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:#8a5b12;
+      flex-shrink:0;
+      border:2px solid rgba(0,0,0,0.06);
+    }
+    .title{
+      flex:1;
+    }
+    .title h1{margin:0;font-size:20px;color:#6c1a5a;}
+    .title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .photo-box{
+      width:120px;height:90px;border:2px dashed var(--line);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--muted);font-size:14px;background:#fff;border-radius:6px;
+    }
+
+    form{padding:18px 22px;background:#fff;}
+    .row{display:flex;gap:14px;margin-bottom:10px;flex-wrap:wrap;}
+    .col{flex:1;min-width:200px;}
+    label{display:block;font-weight:700;margin-bottom:6px;color:#333;font-size:14px;}
+    input[type="text"], input[type="date"], input[type="email"], input[type="tel"], select, textarea{
+      width:100%;padding:8px 10px;border:0;border-bottom:2px solid var(--line);
+      outline:none;font-size:15px;background:transparent;
+    }
+    input:focus, textarea:focus, select:focus{border-bottom-color:var(--green);}
+
+    textarea{min-height:70px;resize:vertical;padding-top:6px;}
+
+    .small{font-size:13px;color:var(--muted);margin-top:4px;}
+    .two-col{display:flex;gap:10px;}
+    .inline-label{display:flex;align-items:center;gap:8px;}
+
+    .photo-preview{
+      width:120px;height:140px;border:1px solid #eee;display:flex;align-items:center;justify-content:center;
+      overflow:hidden;border-radius:6px;background:#fafafa;
+    }
+    .photo-preview img{max-width:100%;max-height:100%;display:block;}
+
+    .buttons{display:flex;gap:10px;align-items:center;margin-top:18px;}
+    .btn{padding:10px 14px;border-radius:6px;border:0;cursor:pointer;font-weight:700;}
+    .btn-submit{background:var(--green);color:#fff;}
+    .btn-reset{background:#f0f0f0;color:#333;}
+
+    /* printable */
+    @media print{
+      body{box-shadow:none;margin:0}
+      .container{box-shadow:none;border:0}
+      .form-header{background:#fff}
+      .btn, input[type="file"]{display:none}
+    }
+
+    /* layout like original with dotted line placeholders */
+    .placeholder-line{
+      border-bottom:2px dotted #d3d3d3;padding:8px 4px;
+      min-height:28px;
+    }
+
+    .consent{margin-top:14px;font-size:13px;color:#b33;}
+    footer{padding:10px 22px;background:#fff;border-top:1px solid #f0f0f0;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+
+  <div class="container" role="main">
+    <div class="form-header" aria-hidden="false">
+      <div class="coin" title="লাল কয়েন">লাল<br>কয়েন</div>
+      <div class="title">
+        <h1>লাল কয়েন বিক্রির আবেদন</h1>
+        <p>সততাই আমাদের মূল লক্ষ্য — দুবাই গেটওয়ে, ঢাকা বাংলাদেশ</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+        <div class="photo-box">ছবি</div>
+      </div>
+    </div>
+
+    <!-- Form starts -->
+    <form id="coinForm" autocomplete="off" onsubmit="return handleSubmit(event)">
+      <!-- top row: application number and date -->
+      <div class="row">
+        <div class="col">
+          <label>আবেদনের নম্বর</label>
+          <div class="placeholder-line"><input type="text" name="app_no" placeholder="উদাহরণঃ ১২৩৪৫" /></div>
+        </div>
+        <div class="col">
+          <label>আবেদনের তারিখ</label>
+          <div class="placeholder-line"><input type="date" name="date" /></div>
+        </div>
+      </div>
+
+      <!-- name and parent -->
+      <div class="row">
+        <div class="col">
+          <label>নাম</label>
+          <div class="placeholder-line"><input type="text" name="name" required placeholder="আপনার পুরো নাম" /></div>
+        </div>
+        <div class="col">
+          <label>পিতা/স্বামী</label>
+          <div class="placeholder-line"><input type="text" name="father" placeholder="পিতা/স্বামীর নাম" /></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>মাতার নাম</label>
+          <div class="placeholder-line"><input type="text" name="mother" placeholder="মাতার নাম" /></div>
+        </div>
+        <div class="col">
+          <label>জন্ম তারিখ</label>
+          <div class="placeholder-line"><input type="date" name="dob" /></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>জাতীয়তা</label>
+          <div class="placeholder-line"><input type="text" name="nationality" placeholder="জাতীয়তা" /></div>
+        </div>
+        <div class="col">
+          <label>ধর্ম</label>
+          <div class="placeholder-line"><input type="text" name="religion" placeholder="ধর্ম" /></div>
+        </div>
+      </div>
+
+      <!-- address fields -->
+      <div class="row">
+        <div class="col">
+          <label>স্থায়ী ঠিকানা/গ্রাম</label>
+          <div class="placeholder-line"><input type="text" name="permanent_address" placeholder="গ্রাম, ডাকঘর, উপজেলা" /></div>
+        </div>
+        <div class="col">
+          <label>ডাকঘর / জেলা</label>
+          <div class="placeholder-line"><input type="text" name="post_district" placeholder="ডাকঘর বা জেলা" /></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>বর্তমান ঠিকানা</label>
+          <div class="placeholder-line"><input type="text" name="current_address" placeholder="বর্তমান ঠিকানা" /></div>
+        </div>
+        <div class="col">
+          <label>পেশা</label>
+          <div class="placeholder-line"><input type="text" name="occupation" placeholder="পেশা" /></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>শিক্ষাগত যোগ্যতা</label>
+          <div class="placeholder-line"><input type="text" name="education" placeholder="শেষ শিক্ষা" /></div>
+        </div>
+        <div class="col">
+          <label>বৈবাহিক অবস্থা</label>
+          <div class="placeholder-line">
+            <select name="marital_status">
+              <option value="">-- নির্বাচন করুন --</option>
+              <option value="single">অবিবাহিত</option>
+              <option value="married">বিবাহিত</option>
+              <option value="other">অন্যান্য</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>ই-মেইল</label>
+          <div class="placeholder-line"><input type="email" name="email" placeholder="you@example.com" /></div>
+        </div>
+        <div class="col">
+          <label>মোবাইল নাম্বার</label>
+          <div class="placeholder-line"><input type="tel" name="mobile" placeholder="+8801xxxxxxxxx" /></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>কয়েনের ক্যালার</label>
+          <div class="placeholder-line"><input type="text" name="coin_color" placeholder="লাল / সোনালি ইত্যাদি" /></div>
+        </div>
+        <div class="col">
+          <label>কয়েনের সাল</label>
+          <div class="placeholder-line"><input type="text" name="coin_year" placeholder="সাল" /></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>মোট কয়েন</label>
+          <div class="placeholder-line"><input type="text" name="total_coins" placeholder="মোট কয়েনের সংখ্যা" /></div>
+        </div>
+        <div class="col">
+          <label>সরকারের ভ্যাট (যদি থাকে)</label>
+          <div class="placeholder-line"><input type="text" name="vat" placeholder="টাকা/ %" /></div>
+        </div>
+      </div>
+
+      <!-- image upload and preview -->
+      <div class="row" style="align-items:flex-end;">
+        <div style="flex:1">
+          <label>ছবি আপলোড (প্রোফাইল/আইডি)</label>
+          <input type="file" id="photoInput" accept="image/*" />
+          <div class="small">আপলোড করলে নিচে প্রিভিউ দেখাবে। (সর্বোচ্চ 5MB)</div>
+        </div>
+
+        <div style="width:140px">
+          <div class="photo-preview" id="photoPreview">
+            <span style="color:var(--muted);font-size:13px">প্রিভিউ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>অধিকার নাম (স্বাক্ষরকারী)</label>
+          <div class="placeholder-line"><input type="text" name="signatory" placeholder="স্বাক্ষরকারীর নাম" /></div>
+        </div>
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="agree" required /> <label for="agree" style="display:inline;font-weight:700">আমি স্বীকার করছি যে উপরোক্ত তথ্য সঠিক।</label>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn btn-submit">জমা দিন</button>
+        <button type="reset" class="btn btn-reset" onclick="clearPreview()">রিসেট</button>
+      </div>
+
+    </form>
+
+    <footer>এই ফরমটি HTML/JS দিয়ে তৈরি — প্রয়োজনে ডাটাবেস বা ইমেল সংযোগ যোগ করা যাবে।</footer>
+  </div>
+
+  <script>
+    // Image preview + size validation
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files[0];
+      if (!file) return clearPreview();
+
+      // 5MB limit
+      const maxSize = 5 * 1024 * 1024;
+      if (file.size > maxSize) {
+        alert('ফাইলটি বড় — সর্বোচ্চ 5MB অনুমোদিত।');
+        photoInput.value = '';
+        return clearPreview();
+      }
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        photoPreview.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.alt = 'ছবি প্রিভিউ';
+        photoPreview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearPreview(){
+      photoPreview.innerHTML = '<span style="color:var(--muted);font-size:13px">প্রিভিউ</span>';
+    }
+
+    // Handle submit (demo: show collected values, no network)
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = document.getElementById('coinForm');
+      const data = new FormData(form);
+
+      // include file separately
+      if (photoInput.files[0]) data.set('photo', photoInput.files[0]);
+
+      // Build a simple summary to demonstrate submission
+      const summary = [];
+      for (const [k,v] of data.entries()){
+        if (v && v.name) { // file
+          summary.push(`${k}: ${v.name || '(file)'}`);
+        } else {
+          summary.push(`${k}: ${v}`);
+        }
+      }
+
+      // In real site: send `data` with fetch() to server endpoint.
+      // For demo: show summary and ask user to implement server-side handling.
+      alert('ফরমটি পূরণ হয়েছে। (ডেমো)\n\n' + summary.join('\n'));
+      return false;
+    }
+  </script>
+</body>
+</html>
